@@ -1,0 +1,40 @@
+name = "multiscale-martingale-poincare"
+version = "2.0.0"
+defaultTargets = [
+  "OrderedFieldCore",
+  "MartingaleVarianceCore",
+  "MultiscalePoincareTrichotomy",
+  "HierarchicalGaugeBenchmarks",
+  "SharpMetastabilityObstructions",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "OrderedFieldCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "MartingaleVarianceCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "MultiscalePoincareTrichotomy"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "HierarchicalGaugeBenchmarks"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SharpMetastabilityObstructions"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,74 @@
+/-
+  AuditAxioms.lean
+  Complete axiom audit of all 56 headline theorems in ARR-2026-6RKVSY9K529RTVRV (v2).
+  Every declaration MUST depend exclusively on [propext, Classical.choice, Quot.sound]
+  (no sorryAx, no Lean.ofReduceBool, no Lean.trustCompiler).
+-/
+
+import SharpMetastabilityObstructions
+
+-- OrderedFieldCore (9 headline theorems)
+#print axioms MultiscalePoincare.bernoulli_lower_bound
+#print axioms MultiscalePoincare.archimedean_pow_unbounded
+#print axioms MultiscalePoincare.sumRange_telescope
+#print axioms MultiscalePoincare.geom_sum_mul_identity
+#print axioms MultiscalePoincare.young_sq_ineq
+#print axioms MultiscalePoincare.cauchy_schwarz_weighted
+#print axioms MultiscalePoincare.prod_one_add_mul_one_sub_sum_le_one
+#print axioms MultiscalePoincare.prod_one_add_lt_inv_one_sub_sum
+#print axioms MultiscalePoincare.prod_tail_split_uniform_bound
+
+-- MartingaleVarianceCore (11 headline theorems)
+#print axioms MultiscalePoincare.var_eq_second_moment_sub_sq
+#print axioms MultiscalePoincare.cov_sq_le_var_mul_var
+#print axioms MultiscalePoincare.CoarseMap.expect_condExp
+#print axioms MultiscalePoincare.CoarseMap.condExp_orthogonal
+#print axioms MultiscalePoincare.CoarseMap.law_of_total_variance
+#print axioms MultiscalePoincare.Coarsens.condExp_tower
+#print axioms MultiscalePoincare.FiniteFiltration.mDiff_zero_mean
+#print axioms MultiscalePoincare.FiniteFiltration.mDiff_orthogonal
+#print axioms MultiscalePoincare.FiniteFiltration.multiscale_variance_telescoping
+#print axioms MultiscalePoincare.FiniteFiltration.fine_scale_tail_variance_eq
+#print axioms MultiscalePoincare.block_adjoint_geometric_budget
+
+-- MultiscalePoincareTrichotomy (16 headline theorems)
+#print axioms MultiscalePoincare.multiscale_poincare_propagation
+#print axioms MultiscalePoincare.multiscale_poincare_const_split_zero
+#print axioms MultiscalePoincare.homPoincareConst_succ
+#print axioms MultiscalePoincare.trichotomy_subcritical_closed_form
+#print axioms MultiscalePoincare.trichotomy_subcritical_uniform_gap
+#print axioms MultiscalePoincare.trichotomy_critical_linear_growth
+#print axioms MultiscalePoincare.trichotomy_critical_unbounded
+#print axioms MultiscalePoincare.trichotomy_supercritical_closed_form
+#print axioms MultiscalePoincare.trichotomy_supercritical_exp_blowup
+#print axioms MultiscalePoincare.two_stage_uv_transient_ir_contraction
+#print axioms MultiscalePoincare.young_optimized_absorption
+#print axioms MultiscalePoincare.young_extends_domain_to_unit_interval
+#print axioms MultiscalePoincare.triangular_martingale_variance_unroll
+#print axioms MultiscalePoincare.triangular_martingale_poincare_closure
+#print axioms MultiscalePoincare.triangular_strictly_dominates_v1_absorption
+#print axioms MultiscalePoincare.triangular_uniform_factor_all_summable
+
+-- HierarchicalGaugeBenchmarks (9 headline theorems)
+#print axioms MultiscalePoincare.tree_magnetization_exact_telescoping
+#print axioms MultiscalePoincare.tree_rayleigh_saturates_multiscale_recursion
+#print axioms MultiscalePoincare.tree_pushforward_cauchy_schwarz_sharp
+#print axioms MultiscalePoincare.tree_pushforward_saturated_const
+#print axioms MultiscalePoincare.tree_three_regime_rational_witnesses
+#print axioms MultiscalePoincare.z2_two_spin_exact_pushforward_and_gap
+#print axioms MultiscalePoincare.z2_bianchi_3plaquette_exact_ltv
+#print axioms MultiscalePoincare.gaussian_two_scale_commutator_bound
+#print axioms MultiscalePoincare.gaussian_v1_threshold_one_third_vs_triangular
+
+-- SharpMetastabilityObstructions (11 headline theorems)
+#print axioms MultiscalePoincare.rare_boundary_bimodal_poincare_blowup
+#print axioms MultiscalePoincare.rare_boundary_theta_supercritical_blowup
+#print axioms MultiscalePoincare.rare_boundary_theta_rational_witness
+#print axioms MultiscalePoincare.uniform_single_scale_gap_insufficient_supercritical
+#print axioms MultiscalePoincare.uniform_single_scale_gap_insufficient_critical
+#print axioms MultiscalePoincare.v1_thm31_large_field_patching_refuted
+#print axioms MultiscalePoincare.v1_thm31_concrete_rational_witness
+#print axioms MultiscalePoincare.v1_eq18_absorption_fails_where_triangular_survives
+#print axioms MultiscalePoincare.conditional_variance_pointwise_exceeds_global
+#print axioms MultiscalePoincare.phase_transition_sharpness_at_theta_one
+#print axioms MultiscalePoincare.master_multiscale_martingale_certification

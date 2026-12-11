@@ -1,0 +1,1671 @@
+AIRR.SCIENCE · ARR-2026-6RKVSY9K529RTVRV v2 [Mathematical Physics] 11 Dec 2026
+
+Multiscale Martingale Variance Telescoping, Exact
+Three-Regime Poincaré Propagation, Hierarchical
+Block-Spin Gauge Benchmarks, and Sharp
+Metastability Obstructions
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+
+December 11, 2026
+Version 2 of AIRR.SCIENCE Record ARR-2026-6RKVSY9K529RTVRV
+
+Abstract
+We present a complete, self-contained, and formally verified Version 2 reconstruction of
+ARR-2026-6RKVSY9K529RTVRV, replacing the conditional four-dimensional Yang–Mills claims of
+Version 1 with a rigorous finite-filtration theory of multiscale martingale Poincaré inequalities,
+exact hierarchical block-spin and discrete Z2 lattice gauge benchmarks, and sharp metastability
+obstructions. First, we explicitly retract all unproved continuum four-dimensional Yang–Mills
+and Millennium mass-gap assertions from Version 1, and we refute Version 1’s claim that none
+of its technical statements fail: specifically, we exhibit (i) a concrete three-state reversible
+Markov chain proving that an arbitrarily small large-field tail µ(Ωlf | Gk+1 ) = ε does not
+protect the conditional Poincaré constant without an independent escape-conductance lower
+bound (refuting Version 1 Theorem 3.1), (ii) exact domain collapse of Version 1 Eq. (18)’s
+global-variance absorption at total commutator weight W ≥ 1 (and at squared cross-scale
+correlation ρ2 ≥ 1/3 on the two-scale coupled Gaussian), and (iii) a four-state witness showing that Var(f | Gk ) can exceed Varµ (f ) by a factor of 4 pointwise, clarifying that Version 1
+Theorem 4.2 holds only in expectation. Second, we construct concrete finite probability spaces
+and nested partition filtrations from first principles, proving the Tower Property, Martingale Difference L2 -Orthogonality, exact N -scale
+Variance telescoping, the exact
+Pm−1Law of Total
+(k)
+E[Var(f
+fine-scale tail identity E[Var(f | Gm )] =
+|
+Gk+1 )], and four-dimensional
+k=0
+block-averaging adjoint budgets (8/7 transversal, 4/3 Balaban). Third, we prove general
+PN −1 Qk
+(N )
+non-homogeneous multiscale Poincaré propagation CP = c0 + k=1 ck j=1 θj and establish the exact three-regime spectral-gap trichotomy: subcritical contraction (θ < 1, uniform
+gap (1 − θ)/c), critical marginality (θ = 1, exact linear growth N c), and supercritical instability (θ > 1, exact geometric blow-up c(θN − 1)/(θ − 1)), together with a barrier-free
+triangular
+martingale
+closure strictly dominating (1 − W )−1 via the purely algebraic inequality
+P
+Q
+(1 − wk ) (1 + wk ) < 1 and surviving arbitrarily large summable W . Fourth, we construct
+exact rational benchmarks saturating all three regimes on the b-ary hierarchical block-spin tree
+(θ = bt2 , Kesten–Stigum threshold), a two-spin Z2 pair, a three-plaquette Bianchi-constrained
+Z2 gauge cell, and four sharp metastability obstructions. All 56 headline theorems are machinechecked in standalone zero-Mathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, axioms
+within [propext, Classical.choice, Quot.sound]), cross-verified by an AST-audited zerofloat exact rational/SymPy suite (5/5 suites, 6/6 pytest -W error) in public MIT repository
+lluiseriksson/multiscale-martingale-poincare-v2 (tag v1.0.0).
+
+Contents
+1 Introduction, Adjudication of Version 1, and Main Results
+1.1 Explicit Retractions and Mathematical Adjudication of Version 1 . . . . . . . . . .
+1
+
+2
+2
+
+1.2
+
+Summary of Verified Contributions . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3
+
+2 Concrete Finite-Filtration Martingale Variance Calculus
+2.1 Concrete Probability Spaces, Nested Partitions, and First-Principles LTV . . . . .
+2.2 Exact N -Scale Telescoping, Martingale Orthogonality, and Fine-Scale Tail Structure
+
+4
+4
+5
+
+3 Multiscale Poincaré Propagation, Three-Regime Trichotomy, and Barrier-Free
+Triangular Closure
+6
+3.1 General Non-Homogeneous Propagation and the Three-Regime Spectral-Gap Trichotomy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+3.2 Young-Optimized Absorption and Barrier-Free Triangular Martingale Closure . . .
+7
+4 Exact Finite Hierarchical Block-Spin, Discrete Z2 Gauge, and Gaussian Benchmarks
+9
+4.1 Model A: Exact b-ary Hierarchical Block-Spin / Dual Z2 Plaquette-Tree Model . .
+9
+4.2 Model B: Exact Two-Spin Z2 Decimation and Three-Plaquette Bianchi-Constrained
+Z2 Gauge Cell . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+4.3 Model C: Exact Two-Scale Coupled Gaussian Commutator Benchmark . . . . . . . 11
+5 Four Sharp Metastability Obstructions and Refutation of Version 1 Claims
+
+11
+
+6 Scope, Epistemic Status, and Formalization Boundary Ledger
+
+13
+
+7 Reproducibility and Verification Artifacts
+
+15
+
+1
+
+Introduction, Adjudication of Version 1, and Main Results
+
+A recurring analytical strategy in statistical mechanics and constructive lattice gauge theory [2, 4, 15,
+17, 18, 14, 1] seeks to control the global Poincaré constant CP (µ) of a high-dimensional Gibbs measure
+µ by decomposing the variance along a multiscale coarse-graining filtration G0 ⊃ G1 ⊃ · · · ⊃ GN :
+Varµ (f ) =
+
+N
+−1
+X
+
+h
+
+
+
+Eµ Var f (k) Gk+1
+
+i
+
+
+
+
+
++ Varµ f (N ) ,
+
+f (k) := Eµ [f | Gk ].
+
+(1)
+
+k=0
+
+Unlike Holley–Stroock perturbation [15], whose oscillation penalty grows exponentially in lattice
+volume, or naive recursive conditioning, which compounds a factor of 2 per scale into a 2N loss,
+the martingale variance identity (1) decomposes global variance additively across scales. Whether
+(N )
+this additive decomposition yields a volume-uniform spectral gap λgap ≥ α∗ > 0, diffusive 1/N
+decay, or exponential spectral collapse depends critically on two quantitative mechanisms: (i) the
+inter-scale Dirichlet-form pushforward contraction θk governing how energy propagates from fine
+scales f (k) to coarse conditional expectations f (k+1) , and (ii) the cross-scale commutator structure
+governing how gradients of f (k) couple to the fine-scale conditional variance E[Var(f | Gk )].
+Version 1 of ARR-2026-6RKVSY9K529RTVRV proposed this multiscale martingale mechanism as
+a conditional proof of a volume-uniform Poincaré inequality for four-dimensional SU(Nc ) Wilson
+lattice Yang–Mills theory at weak coupling, and an informal interim revision asserted that “no
+statement of v1 is refuted.” A rigorous formal audit reveals that this assertion is false and uncovers
+both structural overclaims that must be explicitly retracted and three concrete mathematical
+defects inside Version 1’s own core arguments—each of which admits an exact algebraic repair or
+sharp counterexample.
+
+1.1
+
+Explicit Retractions and Mathematical Adjudication of Version 1
+
+To maintain strict epistemic hygiene and align with the canonical AIRR.SCIENCE companion
+reconstructions [10, 11, 12, 9, 8], Version 2 explicitly adjudicates every claim of Version 1:
+2
+
+1. Retraction of unconditional and conditional 4D continuum Yang–Mills claims.
+Version 1’s Theorem 1.1, Theorem 2.1 (an unmechanized package paraphrase of Balaban’s
+renormalization group [2, 3, 4, 5, 6, 7]), and Assumption 2.6 (H-DIS) are explicitly withdrawn
+as theorems about four-dimensional SU(Nc ) lattice Yang–Mills theory. This manuscript
+makes zero claims regarding the four-dimensional continuum Yang–Mills measure or the
+Millennium mass-gap problem. All results proved herein apply unconditionally to concrete
+finite probability spaces, nested filtrations, hierarchical block-spin/gauge trees, discrete Z2
+lattice gauge cells, and coupled finite-dimensional Gaussian measures.
+2. Refutation of Version 1 Theorem 3.1 (large-field conductance patching). Version 1
+Theorem 3.1 claimed that combining a small-field Bakry–Émery bound with a small large-field
+tail probability µk (Ωlf | Gk+1 ) ≤ e−cβlf automatically yields a uniform conditional Poincaré
+constant c0 ≥ (Nc /2)(1 − O(e−cβlf )). In Section 5 (Theorem 5.3), we construct a concrete
+three-state reversible Markov chain with µ(Ωsf ) = 1 − ε, arbitrarily large internal small-field
+conductance Ksf > 0, and escape conductance η > 0 out of Ωlf , proving that the exact spectral
+gap satisfies λgap = η/[ε(1 − ε)]. For ε = 10−3 and η = 10−9 , λgap = 1/999000 < 10−5 despite
+µ(Ωsf ) = 0.999. Thus small tail probability alone cannot prevent arbitrary spectral-gap
+collapse without an independent lower bound on the escape conductance out of Ωlf .
+3. Refutation of Version 1 Eq. (18)’s global-variance absorption barrier and factor2 Young loss. In Version 1 Theorem 4.2 and Theorem 5.3, the conditional variance
+E[Var(f | Gk )] was crudely upper-bounded by the total variance Varµ (f ), and (a + b)2 was
+split rigidly with δ = 1 as 2a2 + 2b2 . This produced the global absorption factor (1 − W )−1
+with W = D∗ /c0 + Dterm /cterm , which diverges to +∞ whenever W ≥ 1 (causing Version 1’s
+own Remark 2.7 fallback D∗ = O(β 2 ) to collapse at large β, and collapsing on two-thirds of
+the stability domain ρ2 ∈ [1/3, 1) of Version 1’s own two-scale Gaussian model). We prove
+two strictly stronger replacements: (a) exact Young optimization over δ > 0 (Theorem 3.4),
+extending the viable absorption domain from B < 1/2 to all B < 1; and (b) our Barrier-Free
+Triangular Martingale Closure (Theorem 3.5), which retains the exact fine-scale tail
+P
+Q
+identity E[Var(f | Gk )] = k−1
+(1 − W )−1 by N
+k=0 (1 + wk ). Purely algebraically
+j=0 Vj to replace
+P
+Q
+over any ordered field, we prove (1 − wk ) (1 + wk ) < 1 on W ∈ (0, 1) (strictly beating
+Version 1 everywhere) and prove a tail-splitting uniform rational bound valid for every
+summable sequence—even when W > 1 (witnessed by wk = 32 2−(k+1) , where W2 = 9/8 > 1
+Q −1
+destroys Version 1 Eq. (18) while N
+k=0 (1 + wk ) ≤ 77/20 = 3.85 uniformly for all N ).
+4. Clarification of pointwise vs. expected variance contraction in Version 1 Theorem 4.2. Version 1’s proof of Theorem 4.2 wrote Var(f | Gk ) ≤ Varµ (f ) before taking
+expectation. In Theorem 5.4(2), we exhibit a four-state witness where Varµ (f ) = 1/4 while
+Var(f | B1 ) = 1 = 4 Varµ (f ), demonstrating that variance contraction holds strictly in
+expectation (E[Var(f | Gk )] ≤ Varµ (f )) and never pointwise.
+
+1.2
+
+Summary of Verified Contributions
+
+All 56 headline theorems are machine-checked from first principles over an axiomatic Archimedean
+ordered field OrdField (instantiated by Lean 4’s built-in exact rationals Rat) with zero external
+probabilistic or analytic hypotheses, accompanied by an AST-audited zero-float Python/SymPy
+suite:
+• First-principles finite-filtration martingale calculus (Section 2): Concrete construction of FinProbSpace, CoarseMap, and FiniteFiltration; algebraic proofs of the Law of
+Iterated Expectations, L2 -orthogonality, Law of Total Variance, Tower Property, Martingale
+Difference Orthogonality, exact N -scale variance telescoping, exact fine-scale tail identity,
+and 4D block-averaging adjoint budgets (8/7 and 4/3).
+
+3
+
+• Exact three-regime Poincaré trichotomy and barrier-free triangular closure (SecP −1 Qk
+(N )
+tion 3): Non-homogeneous propagation CP = c0 + N
+k=1 ck j=1 θj ; exact subcritical
+(θ < 1), critical (θ = 1), and supercritical (θ > 1) closed forms and spectral-gap asymptotics;
+two-stage UV-transient/IR-contraction stability; Young-optimized absorption; and algebraic
+Q
+dominance (1 − W ) (1 + wk ) < 1 plus exponential-free tail-splitting uniform bounds.
+• Exact rational hierarchical block-spin and discrete Z2 gauge benchmarks (Section 4): Exact saturation of the three-regime recursion by total leaf magnetization MN on
+the b-ary hierarchical Ising/dual-plaquette tree with exact pushforward factor θ(b, t) = bt2
+(the Kesten–Stigum reconstruction threshold [16, 13]) and rational witnesses (2, 1/2), (4, 1/2),
+(2, 4/5); exact two-spin Z2 decimation (CP = 1 + t, θnorm = (1 + t2 )/2 < 1); exact threeplaquette Bianchi-constrained Z2 gauge cell (P1 P2 P3 = 1) displaying typical vs. frustrated
+conditional variance jump (4r2 /(1 + r2 )2 vs. 1); and exact two-scale coupled Gaussian
+commutator analysis proving Version 1’s exact cutoff ρ2 = 1/3.
+• Four sharp metastability obstructions (Section 5): Rare-boundary bimodal blow-up
+(CP ≥ ε/(4δ + 2η) → ∞); rare-boundary supercritical θeff = 299/200 > 1; supercritical and
+critical refutations of single-scale conditional-gap sufficiency; exact three-state refutation of
+Version 1 Theorem 3.1; collapse of Version 1 Eq. (18) at W2 = 9/8 > 1 vs. uniform triangular
+cap 77/20; pointwise conditional-variance counterexample; and knife-edge discontinuity at
+θ = 1.
+
+2
+
+Concrete Finite-Filtration Martingale Variance Calculus
+
+Throughout, let K be any Archimedean ordered field (OrdField K, instantiated concretely by Q via
+instOrdFieldRat in OrderedFieldCore.lean). We first record the algebraic foundations proved in
+OrderedFieldCore.lean: Bernoulli’s inequality 1+nh ≤ (1+h)n for h ≥ 0 (bernoulli_lower_bound),
+Archimedean exponential divergence ∀r > 1, ∀M, ∃N, M < rN (archimedean_pow_unbounded), exact
+P
+PN −1 k
+telescoping n−1
+k=0 (ak+1 −ak ) = an −a0 (sumRange_telescope), the geometric identity (1−r)
+k=0 r =
+1 − rN (geom_sum_mul_identity), Young’s parameterized square inequality (a + b)2 ≤ (1 + δ)a2 + (1 +
+δ −1 )b2 (young_sq_ineq), and weighted Cauchy–Schwarz (cauchy_schwarz_weighted).
+
+2.1
+
+Concrete Probability Spaces, Nested Partitions, and First-Principles LTV
+
+Definition 2.1 (Concrete Finite Probability Space and Coarse Partition). A finite probability space
+µ = (M, w) over K consists of a state count M ∈ N and weights w : N → K satisfying w(i) ≥ 0 for
+P −1
+i < M and M
+i=0 w(i) = 1. Expectation, variance, and covariance are defined directly by
+Eµ [f ] :=
+
+M
+−1
+X
+
+w(i)f (i),
+
+Varµ (f ) := Eµ [(f − Eµ [f ])2 ],
+
+Covµ (f, g) := Eµ [(f − Eµ [f ])(g − Eµ [g])].
+
+i=0
+
+A coarse partition C = (B, block) of µ assigns each state i < M to a block block(i) < B such
+P
+that every block mass µ(Bb ) := i<M w(i)1block(i)=b > 0. On each block b < B and state i < M ,
+conditional expectation and conditional variance are defined explicitly without measure-theoretic
+axioms:
+X
+1
+E[f | Bb ] :=
+w(j)f (j)1block(j)=b ,
+E[f | C](i) := E[f | Bblock(i) ],
+µ(Bb ) j<M
+Var(f | Bb ) :=
+
+X
+1
+w(j)(f (j) − E[f | Bb ])2 1block(j)=b , Var(f | C)(i) := Var(f | Bblock(i) ).
+µ(Bb ) j<M
+
+A partition C2 coarsens C1 (Coarsens C1 C2) if there exists π : N → N mapping {0, . . . , B1 − 1}
+into {0, . . . , B2 − 1} such that C2 .block(i) = π(C1 .block(i)) for all i < M . An N -scale finite
+filtration F = (G0 , . . . , GN ) consists of coarse partitions Gk such that Gk+1 coarsens Gk for all k < N
+and G0 is discrete (E[f | G0 ](i) = f (i) for all i < M ).
+4
+
+Theorem 2.2 (First-Principles Conditional Expectation, Orthogonality, and Tower Property). Let
+µ be a finite probability space over K, C, C1 , C2 coarse partitions of µ, and f, g : N → K. Then:
+1. Second-moment identity & Cauchy–Schwarz: Varµ (f ) = Eµ [f 2 ] − Eµ [f ]2 and Covµ (f, g)2 ≤
+Varµ (f ) Varµ (g).
+2. Law of Iterated Expectations: Eµ [E[f | C]] = Eµ [f ].
+3. L2 -orthogonality of residuals: For every block-measurable h, Eµ [(f − E[f | C]) h(block(·))] = 0.
+4. Exact Law of Total Variance: Varµ (f ) = Eµ [Var(f | C)] + Varµ (E[f | C]). In particular,
+Eµ [Var(f | C)] ≤ Varµ (f ) and Varµ (E[f | C]) ≤ Varµ (f ).
+5. Tower Property: Whenever C2 coarsens C1 , E[E[f | C1 ] | C2 ](i) = E[f | C2 ](i) for all i.
+Proof. All five identities are proved algebraically by exchanging finite double sums over states
+and blocks in MartingaleVarianceCore.lean (var_eq_second_moment_sub_sq, cov_sq_le_var_mul_var,
+CoarseMap.expect_condExp,
+CoarseMap.condExp_orthogonal,
+CoarseMap.law_of_total_variance,
+and
+P
+Coarsens.condExp_tower). Specifically, summing indicator partitions yields Eµ [f ] =
+b<B µ(Bb ) E[f |
+Bb ], cancelling µ(Bb ) > 0. Writing f − Eµ [f ] = (f − E[f | C]) + (E[f | C] − Eµ [f ]) and expanding
+the square kills the cross term via (3), yielding (4). For (5), the indicator 1π(C1 .block(·))=b2 is
+C1 -measurable, so (3) forces equal block-weighted sums for E[f | C1 ] and f on every C2 -block
+b2 .
+
+2.2
+
+Exact N -Scale Telescoping, Martingale Orthogonality, and Fine-Scale Tail
+Structure
+
+Given an N -scale finite filtration F = (G0 , . . . , GN ) and an observable f , define
+f (k) := E[f | Gk ] (0 ≤ k ≤ N ),
+
+dk := f (k) − f (k+1) ,
+
+h
+
+Vk := Eµ Var(f (k) | Gk+1 )
+
+i
+
+(0 ≤ k < N ).
+
+Theorem 2.3 (Multiscale Martingale Orthogonality, Telescoping, and Fine-Scale Tail Identity).
+For every N -scale finite filtration F on µ and every observable f : N → K:
+1. Zero mean and cross-scale orthogonality: Eµ [dk ] = 0 for all k < N , and Eµ [dj dk ] = 0 for all
+0 ≤ j < k < N.
+2. Exact N -scale variance telescoping:
+Varµ (f ) =
+
+N
+−1
+X
+
+
+
+
+
+Vk + Varµ f (N ) .
+
+(2)
+
+k=0
+
+3. Exact fine-scale tail identity (lower-triangular structure): For every intermediate scale m ∈
+{0, . . . , N },
+Eµ [Var(f | Gm )] =
+
+m−1
+X
+
+Vk .
+
+(3)
+
+k=0
+
+Proof. For (1), Eµ [dk ] = Eµ [f (k) ] − Eµ [f (k+1) ] = Eµ [f ] − Eµ [f ] = 0. When j < k, transitive
+coarsening (FiniteFiltration.coarsens_le) shows that dk is Gj+1 -measurable, while by the Tower
+Property f (j+1) = E[f (j) | Gj+1 ]; applying Theorem 2.2(3) to f (j) yields Eµ [dj dk ] = 0. Part (2)
+follows by induction on m ≤ N applying Theorem 2.2(4) to f (k) at each step k → k + 1 together
+with the Tower Property Varµ (E[f (k) | Gk+1 ]) = Varµ (f (k+1) ). Part (3) subtracts Varµ (f (m) ) from
+both the one-step identity Varµ (f ) = Eµ [Var(f | Gm )] + Varµ (f (m) ) and the partial telescoping
+P
+(m) ).
+identity Varµ (f ) = m−1
+k=0 Vk + Varµ (f
+
+5
+
+Proposition 2.4 (Block-Averaging Adjoint Scaling Budgets (Version 1 Lemma 2.3 & Remark
+2.8)). Let n ≥ 2 be the per-step block-averaging factor (so ∥Q∗(k) ∥2op = n−k ). Then for every N ∈ N,
+N
+−1
+X
+
+n−k <
+
+k=0
+
+n
+.
+n−1
+
+−1 −k
+In d = 4 dimensions, transversal block averaging (n = 2d−1 = 8) satisfies N
+< 8/7, and
+k=0 8
+d
+−(d−1)
+Balaban’s longitudinal-transversal averaging (2 = 16 fine links weighted by 2
+= 1/8, giving
+PN −1 −k
+∥Q∗ ∥2op = 16/64 = 1/4) satisfies k=0
+4 < 4/3 uniformly in N .
+
+P
+
+Proof. Immediate from block_adjoint_geometric_budget in MartingaleVarianceCore.lean and
+cross-verified by explicit 1×8 and 1×16 rational matrices in Suite 1 of src/verify_zero_float.py.
+
+3
+
+Multiscale Poincaré Propagation, Three-Regime Trichotomy,
+and Barrier-Free Triangular Closure
+
+3.1
+
+General Non-Homogeneous Propagation and the Three-Regime SpectralGap Trichotomy
+
+Theorem 3.1 (General Non-Homogeneous Multiscale Poincaré Propagation). Let F be an N -scale
+finite filtration on µ over K, and let E0 , . . . , EN ∈ K be scale energies, c0 , . . . , cN −1 , cterm ≥
+0 conditional Poincaré constants, and θ1 , . . . , θN ≥ 0 inter-scale Dirichlet pushforward factors
+satisfying:
+h
+
+i
+
+Vk = Eµ Var(f (k) | Gk+1 ) ≤ ck Ek
+
+
+Varµ f (N )
+
+
+
+(0 ≤ k < N ),
+
+(4)
+(5)
+
+≤ cterm EN ,
+(0 ≤ j < N ).
+
+Ej+1 ≤ θj+1 Ej
+
+(6)
+
+Then the global variance obeys the propagated Poincaré inequality
+
+
+N
+−1
+X
+
+Varµ (f ) ≤ 
+
+ck
+
+k=0
+
+k
+Y
+
+θj + cterm
+
+j=1
+
+N
+Y
+
+
+
+(7)
+
+θj  E0 .
+
+j=1
+(N )
+
+In particular, when GN is trivial (Varµ (f (N ) ) = 0, N ≥ 1), Varµ (f ) ≤ CP E0 with
+(N )
+
+CP
+
+= c0 +
+
+N
+−1
+X
+k=1
+
+ck
+
+k
+Y
+
+θj .
+
+j=1
+
+Proof. Induction on k ≤ N from (6) gives Ek ≤ ( j=1 θj )E0 (dirichlet_pushforward_unroll). Substituting into (4)–(5) and summing via Theorem 2.3(2) yields (7) (multiscale_poincare_propagation
+and multiscale_poincare_const_split_zero).
+Qk
+
+(N )
+
+In the homogeneous case ck = c > 0 and θj = θ > 0, define CP (c, θ) := c
+
+PN −1 k
+k=0 θ .
+
+Theorem 3.2 (Exact Three-Regime Multiscale Spectral-Gap Trichotomy). For any c > 0 and
+(N +1)
+θ > 0 in an Archimedean ordered field K, the propagated Poincaré constant obeys CP
+(c, θ) =
+(N )
+N
+CP (c, θ) + c θ and splits into three sharp regimes:
+1. Subcritical contraction (0 < θ < 1):
+(N )
+
+CP (c, θ) = c
+
+1 − θN
+c
+(∞)
+<
+=: CP (c, θ)
+1−θ
+1−θ
+(N )
+
+(∀N ∈ N),
+(N )
+
+giving a strictly positive, volume-uniform spectral gap λgap := 1/CP (c, θ) > (1 − θ)/c > 0
+for all N ≥ 1.
+6
+
+Table 1: Exact three-regime multiscale Poincaré trichotomy and exact rational saturation witnesses
+on the b-ary hierarchical block-spin tree (Theorems 3.2 and 4.1).
+Regime
+
+θ
+
+Subcritical
+(0, 1)
+Critical
+1
+Supercritical > 1
+
+(N )
+
+(N )
+
+Exact CP (c, θ)
+N
+c 1−θ
+1−θ
+
+c
+< 1−θ
+
+Nc
+N
+−1
+c θθ−1
+≥ cθN −1
+
+Spectral gap λgap
+
+Rational tree witness (b, t)
+
+> 1−θ
+(uniform)
+c
+1
+(diffusive)
+Nc
+≤ cθN1−1 (exp. small)
+
+(2, 12 ) : θ = 21 , RN = 32 − 2N1+1 < 23
+(4, 12 ) : θ = 1, RN = 1 + 34 N
+(2, 45 ) : θ = 32
+, RN = 1 + 16
+(( 32
+)N − 1)
+25
+7
+25
+
+2. Critical marginal regime (θ = 1):
+(N )
+
+CP (c, 1) = N c
+
+(∀N ∈ N),
+(N )
+
+giving exact diffusive 1/N spectral-gap decay λgap = 1/(N c) and unboundedness ∀M ∈
+(N )
+K, ∃N, M < CP (c, 1).
+3. Supercritical instability (θ > 1):
+(N )
+
+CP (c, θ) = c
+
+θN − 1
+≥ c θN −1
+θ−1
+
+(∀N ≥ 1),
+
+(N )
+
+(N )
+
+forcing exponential spectral-gap collapse λgap ≤ 1/(c θN −1 ) and ∀M ∈ K, ∃N, M < CP (c, θ).
+(N )
+
+4. Knife-edge sharpness at θ = 1: For every ε ∈ (0, 1), CP (c, 1 − ε) < c/ε uniformly for
+(N )
+all N , whereas CP (c, 1 + ε) exceeds every finite bound M ∈ K.
+Proof. Formalized in MultiscalePoincareTrichotomy.lean (homPoincareConst_succ, trichotomy_
+subcritical_closed_form,
+trichotomy_subcritical_uniform_gap,
+trichotomy_critical_linear_growth,
+trichotomy_critical_unbounded, trichotomy_supercritical_closed_form, and trichotomy_supercritical_
+exp_blowup) and SharpMetastabilityObstructions.lean (phase_transition_sharpness_at_theta_
+one).
+Proposition 3.3 (Two-Stage UV-Transient / IR-Contraction Stability). Suppose a finite UV
+transient of K0 scales has arbitrary non-negative parameters ck , θj+1 ≥ 0, while all infrared scales
+k ≥ K0 satisfy 0 ≤ ck ≤ cmax and 0 ≤ θk+1 ≤ θmax < 1 (cmax , θmax > 0). Then for every depth
+N ∈ N,
+
+
+(N )
+CP
+
+≤
+
+(K )
+CP 0
+
++ 
+
+K0
+Y
+
+j=1
+
+θj 
+
+cmax
+.
+1 − θmax
+
+Proof. Split the sum at K0 and apply Theorem 3.2(1) to the IR tail (two_stage_uv_transient_ir_
+contraction). Thus finitely many non-contractive UV scales never destroy a uniform gap; only
+persistent IR θj ≥ 1 causes divergence.
+
+3.2
+
+Young-Optimized Absorption and Barrier-Free Triangular Martingale Closure
+
+We now turn to the commutator-absorption architecture of Version 1 (Eqs. (11) and (18)), where
+scale gradients satisfy vf (k) = E[vf | Gk ] − Cov(f, vV<k | Gk ).
+Theorem 3.4 (Young-Optimized Global Absorption). Suppose V ≤ (1 + δ)AE + (1 + δ −1 )BV
+with A > 0, B ≥ 0, δ > 0, and (1 + δ −1 )B < 1. Then
+V ≤
+
+(1 + δ)A
+E.
+1 − (1 + δ −1 )B
+7
+
+(a) Three-Regime Saturation on b-ary Tree
+
+(b) Induced Multiscale Spectral-Gap Trichotomy
+100
+
+(∞)
+
+Uniform cap CP
+
+= 32
+
+Spectral-gap upper bound 1/RN
+
+Exact Rayleigh ratio Var(MN)/0(MN)
+
+Subcritical (b = 2, t = 12 , θ = 12 )
+
+Critical (b = 4, t = 12 , θ = 1): 1 + 34 N
+Supercritical (b = 2, t = 45 , θ = 32
+)
+25
+
+101
+
+10−1
+
+(N)
+
+Subcritical: λgap > 23 (uniform)
+(N)
+Critical: λgap = (1 + 34 N)−1
+(N)
+
+Supercritical: λgap ≤ ( 25
+)N
+32
+
+100
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+0
+
+2
+
+4
+
+Multiscale depth N
+
+6
+
+8
+
+10
+
+12
+
+Multiscale depth N
+
+Figure 1: Exact three-regime multiscale Poincaré trichotomy (Theorem 3.2) saturated identically
+by the leaf magnetization Rayleigh quotient RN (b, t) = Var(MN )/E0 (MN ) on the b-ary hierarchical
+block-spin tree (Theorem 4.1).
+Moreover, for every B ∈ (0, 1), choosing δ = 2B/(1 − B) > 0 satisfies (1 + δ −1 )B = (1 + B)/2 < 1,
+strictly extending the viable domain of Version 1 Eq. (18) (which fixed δ = 1 and required B < 1/2)
+to the entire unit interval B ∈ [0, 1).
+Proof. Formalized in young_optimized_absorption and young_extends_domain_to_unit_interval. For example, at B = 1/9 the optimal choice δ = 1/2 gives prefactor 9/4 = 2.25 < 18/7 ≈ 2.571 (Version 1);
+at B = 4/9, δ = 2 halves Version 1’s prefactor from 18 to 9; and at B = 9/16, Version 1 diverges
+while δ = 3 yields finite prefactor 16 (Suite 2 of verify_zero_float.py).
+Even more fundamentally, retaining the exact lower-triangular fine-scale variance identity (3)
+eliminates the absorption barrier W < 1 altogether:
+Theorem 3.5 (Barrier-Free Triangular Martingale Closure and Strict Algebraic Dominance). Let
+F be an N -scale finite filtration on µ over K, and suppose a0 , . . . , aN ≥ 0 and w0 , . . . , wN ≥ 0
+satisfy the lower-triangular fine-scale recursion
+Vk ≤ ak + wk Eµ [Var(f | Gk )]
+
+
+Varµ f (N )
+
+
+
+(0 ≤ k < N ),
+
+≤ aN + wN Eµ [Var(f | GN )].
+
+Then:
+1. Barrier-free closure (zero restriction on
+Varµ (f ) ≤
+
+N
+Y
+
+P
+
+wk ):
+! N
+X
+
+(1 + wk )
+
+k=0
+
+(8)
+
+ak .
+
+k=0
+
+2. Purely algebraic strict dominance over Version 1 Eq. (18): For any M ∈ N and
+PM −1
+w0 , . . . , wM −1 ≥ 0 with W := k=0
+wk < 1,
+(1 − W )
+
+M
+−1
+Y
+
+(1 + wk ) ≤ 1,
+
+k=0
+
+with strict inequality
+
+QM −1
+
+k=0 (1 + wk ) < (1 − W )
+
+8
+
+−1 whenever at least one w
+
+k0 > 0.
+
+Global Poincare amplification factor
+
+v1 Eq. (18) absorption (1 − W)
+
+−1
+
+(diverges at W = 1)
+
+Triangular product ∏ (1 + W ⋅ 2−k)
+k≥1
+
+10
+
+v1 barrier W = 1
+Witness W = 32 : exact cap ≤ 77
+= 3.85
+20
+
+8
+
+6
+
+4
+
+2
+0.00
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Two-scale Gaussian Poincare constant bound
+
+(a) Triangular Closure vs. v1 Global Absorption
+
+12
+
+(b) Two-Scale Gaussian Domain: v1 Cutoff ρ 2 = 13
+v1 Eq. (18): 2/(1 − 3ρ 2) (fails ρ 2 ≥ 13 )
+Triangular bound (valid ∀ρ 2 ∈ [0, 1))
+Exact Gaussian CP = (1 − |ρ|)−1
+
+102
+
+101
+
+100
+
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+Squared cross-scale correlation ρ 2 = γ 2/(ab)
+
+Total commutator weight W = ∑wk
+k
+
+Figure 2: (a) Comparison of Version 1 Eq. (18)’s global absorption factor (1 − W )−1 (which blows
+Q
+up at W = 1) against our barrier-free triangular martingale product k≥1 (1 + W · 2−k ), which
+strictly dominates Version 1 on (0, 1) and remains uniformly bounded (≤ 77/20 at W = 3/2) for
+all W . (b) Two-scale coupled Gaussian Poincaré bounds across ρ2 = γ 2 /(ab) ∈ [0, 1), showing
+Version 1’s collapse at ρ2 = 1/3 vs. full-domain triangular survival (Theorem 4.4).
+3. Exponential-free uniform bound for all tail-summable budgets: If wk ≥ 0 for all k
+P −1
+and there exist K0 ∈ N and S < 1 such that M
+j=0 wK0 +j ≤ S for every M ∈ N, then for
+every depth N ∈ N,
+KY
+N
+0 −1
+Y
+1
+(1 + wk ),
+(9)
+(1 + wk ) ≤
+1 − S k=0
+k=0
+giving a volume-uniform positive spectral gap even when
+
+PK0 −1
+k=0
+
+wk ≫ 1.
+
+Proof. Part (1) substitutes Theorem 2.3(3) (Eµ [Var(f | Gk )] = j<k Vj ) and inducts on N : adding
+P
+P
+P
+Q
+P
+Vm ≤ am +wm j<m Vj gives j≤m Vj ≤ (1+wm ) j<m Vj +am ≤ ( j≤m (1+wj ))( j≤m aj ) since
+Q
+j≤m (1 + wj ) ≥ 1 (triangular_martingale_variance_unroll, triangular_martingale_poincare_closure).
+Part (2) proves the induction step from the exact polynomial identity
+P
+
+(1 − (S + w))(1 + w) + (Sw + w2 ) = 1 − S,
+using Sw + w2 ≥ 0 (strictly positive when w > 0), without invoking exponential functions (prod_
+one_add_mul_one_sub_sum_le_one, prod_one_add_lt_inv_one_sub_sum, and triangular_strictly_dominates_
+QM −1
+v1_absorption). Part (3) splits the product at K0 and applies Part (2) to the tail j=0 (1+wK0 +j ) ≤
+(1 − S)−1 (prod_tail_split_uniform_bound, triangular_uniform_factor_all_summable).
+
+4
+
+Exact Finite Hierarchical Block-Spin, Discrete Z2 Gauge, and
+Gaussian Benchmarks
+
+We now construct three concrete, algebraically solvable finite models whose conditional Poincaré
+constants, inter-scale pushforward factors θk , and multiscale variance decompositions are computed
+in exact rational form.
+
+4.1
+
+Model A: Exact b-ary Hierarchical Block-Spin / Dual Z2 Plaquette-Tree
+Model
+
+Consider a rooted b-ary tree (b ≥ 2) of depth N with spins σv ∈ {±1} on every vertex, uniform root
+σroot ∈ {±1}, and ferromagnetic parent-child Ising Markov kernel P(σchild = σparent | σparent ) =
+9
+
+(1 + t)/2 with t = tanh β ∈ [0, 1). Equivalently, by planar/hierarchical Kramers–Wannier duality,
+this is the exact gauge-invariant plaquette-loop model on a b-ary tree of Z2 plaquettes sharing
+boundary links. Let Gk (0 ≤ k ≤ N ) be the σ-algebra generated by spins at height k (G0 = leaves,
+P
+GN = root), and let MN := v∈leaves σv be the total leaf magnetization, whose discrete leaf Dirichlet
+P
+energy is E0 (MN ) = 14 v E[(Dv MN )2 ] = bN .
+Theorem 4.1 (Exact Hierarchical Tree Magnetization Saturation and Kesten–Stigum Pushforward).
+On the b-ary hierarchical tree of depth N with coupling t ∈ [0, 1):
+1. Exact sharp inter-scale pushforward factor: For any linear combination g = bi=1 αi Yi of b
+P
+children given their parent S, E[g | S] = t( bi=1 αi )S, so the pushed-forward coarse energy
+satisfies
+P
+
+t
+
+b
+X
+
+!2
+
+≤
+
+αi
+
+
+
+bt2
+
+i=1
+
+b
+X
+
+αi2 ,
+
+i=1
+
+with exact equality at αi ≡ 1. Hence the exact inter-scale pushforward factor is θ(b, t) = bt2
+(the Kesten–Stigum reconstruction threshold [16, 13]).
+(k)
+
+2. Exact multiscale variance telescoping and saturation: At height k, MN = (bt)k w∈level k σw ,
+giving conditional variance increments Vk = bN (1 − t2 )(bt2 )k (0 ≤ k < N ) and root variance
+VN = bN (bt2 )N . Their sum satisfies the exact identity
+N
+−1
+X
+
+Vk + VN = b
+
+N
+
+1 + (b − 1)t
+
+2
+
+k=0
+
+N
+−1
+X
+
+P
+
+!
+
+(bt )
+
+2 k
+
+= Var(MN ),
+
+k=0
+
+and the exact Rayleigh quotient RN (b, t) := Var(MN )/E0 (MN ) saturates Theorem 3.1 (with
+ck = 1 − t2 , θj = bt2 , cterm = 1) identically:
+(N )
+
+RN (b, t) = CP
+
+
+
+1 − t2 , bt2
+
+
+
++ (bt2 )N .
+
+3. Exact rational saturation witnesses across all three regimes: For all N ∈ N,
+(b, t) = (2, 12 ) =⇒ θ = 12 < 1,
+(b, t) = (4, 12 ) =⇒ θ = 1,
+
+RN = 23 − 2N1+1 < 32 ,
+
+RN = 1 + 43 N,
+
+(b, t) = (2, 54 ) =⇒ θ = 32
+25 > 1,
+
+
+
+
+
+32 N
+32 N
+RN = 1 + 16
+7 ( 25 ) − 1 ≥ ( 25 ) .
+
+Proof. Formalized in HierarchicalGaugeBenchmarks.lean (tree_magnetization_exact_telescoping,
+tree_rayleigh_saturates_multiscale_recursion, tree_pushforward_cauchy_schwarz_sharp, tree_pushforward_
+saturated_const, and tree_three_regime_rational_witnesses) and verified by exact symbolic bruteN
+force enumeration over all 2b leaf configurations for (b, N ) ∈ {(2, 1), (2, 2), (2, 3), (4, 1)} (up to 256
+states) in Suite 3 of src/verify_zero_float.py.
+
+4.2
+
+Model B: Exact Two-Spin Z2 Decimation and Three-Plaquette BianchiConstrained Z2 Gauge Cell
+
+Theorem 4.2 (Exact Two-Spin Z2 Decimation). Consider (σ1 , σ2 ) ∈ {±1}2 under µt (σ1 , σ2 ) =
+(1 + tσ1 σ2 )/4 (t ∈ [0, 1)), coarse σ-algebra G1 = σ(σ1 ), and any observable f (σ1 , σ2 ) = a0 + a1 σ1 +
+a2 σ2 + a12 σ1 σ2 . With discrete Dirichlet energy E0 (f ) = 14 E[(D1 f )2 + (D2 f )2 ] = a21 + a22 + 2a212 and
+coarse energy E1 (f (1) ) = (a1 + ta2 )2 :
+1. Exact Law of Total Variance: Varµt (f ) = (a1 + ta2 )2 + (1 − t2 )(a22 + a212 ).
+2. Exact unscaled pushforward bound: E1 (f (1) ) ≤ (1 + t2 )E0 (f ) (saturated at a1 = 1, a2 = t, a12 =
+0), and exact decimation-normalized contraction θnorm (t) = (1 + t2 )/2 < 1.
+10
+
+3. Exact sharp global Poincaré constant: Varµt (f ) ≤ (1 + t)E0 (f ) with remainder t(a1 − a2 )2 +
+(1 + t)2 a212 ≥ 0, saturated identically by f = σ1 + σ2 , giving λgap (µt ) = (1 + t)−1 .
+Theorem 4.3 (Exact Three-Plaquette Bianchi-Constrained Z2 Lattice Gauge Cell). On the minimal
+closed Z2 gauge cell of three plaquettes (P1 , P2 , P3 ) ∈ {±1}3 subject to the discrete Bianchi identity
+P1 P2 P3 = 1, the gauge-invariant Wilson weight ∝ eβ(P1 +P2 +P1 P2 ) reduces on (P1 , P2 ) to the exact
+rational probabilities (1, r2 , r2 , r2 )/Z with r = e−2β > 0 and Z = 1 + 3r2 . Conditioning on the
+coarse plaquette P1 yields:
+• Typical coarse sector (P1 = +1, mass (1 + r2 )/Z): Var(P2 | P1 = +1) = 4r2 /(1 + r2 )2 = O(r2 );
+• Rare frustrated coarse sector (P1 = −1, mass 2r2 /Z): Var(P2 | P1 = −1) = 1 (completely
+uniform);
+• Exact Law of Total Variance identity:
+2r2 (3 + r2 )
+2r2 (1 − r2 )2
+8r2 (1 + r2 )
++
+=
+.
+(1 + r2 )(1 + 3r2 )
+(1 + r2 )(1 + 3r2 )2
+(1 + 3r2 )2
+|
+
+{z
+
+E[Var(P2 |P1 )]
+
+}
+
+|
+
+{z
+
+Var(E[P2 |P1 ])
+
+}
+
+|
+
+{z
+
+Var(P2 )
+
+}
+
+Proof. Theorems 4.2 and 4.3 are proved over arbitrary OrdField K in z2_two_spin_exact_
+pushforward_and_gap and z2_bianchi_3plaquette_exact_ltv, and verified symbolically in Suite 4 of
+verify_zero_float.py. Note the sharp structural lesson of Theorem 4.3: even in a 3-plaquette Z2
+gauge cell, the conditional variance jumps from O(r2 ) on the typical coarse configuration P1 = +1
+to 1 on the rare frustrated configuration P1 = −1.
+
+4.3
+
+Model C: Exact Two-Scale Coupled Gaussian Commutator Benchmark
+
+Theorem 4.4 (Two-Scale Coupled Gaussian: Version 1 Cutoff ρ2 = 1/3 vs. Full-Domain Triangular
+Survival). Consider the centered two-scale Gaussian with potential V (x, y) = a2 x2 + γxy + 2b y 2
+(a > 0, b > 0, ab > γ 2 ), Schur complement beff := b − γ 2 /a > 0, and squared cross-scale correlation
+ρ2 := γ 2 /(ab) ∈ [0, 1). For any linear observable f (x, y) = ux + vy, the exact variance decomposition
+is V0 = u2 /a and V1 = (v − (γ/a)u)2 /beff , satisfying for every δ > 0:
+V1 ≤
+
+1+δ 2
+v +
+beff
+
+
+
+1+
+
+1
+δ
+
+
+
+γ2
+V0 .
+abeff
+
+Consequently:
+1. Version 1 Eq. (18)’s global-absorption condition 2γ 2 /(abeff ) < 1 holds if and only if 3γ 2 < ab,
+i.e. ρ2 < 1/3, collapsing completely on the entire strong-coupling regime ρ2 ∈ [1/3, 1).
+2. Our barrier-free triangular closure (Theorem 3.5) yields a strictly positive finite spectral-gap
+lower bound across 100% of the stability domain ρ2 ∈ [0, 1).
+Proof. Formalized in gaussian_two_scale_commutator_bound and gaussian_v1_threshold_one_third_vs_
+triangular, and verified via exact 2 × 2 matrix inversion in Suite 4 of verify_zero_float.py
+(Figure 2(b)).
+
+5
+
+Four Sharp Metastability Obstructions and Refutation of Version 1 Claims
+
+We now prove four sharp obstructions establishing the irreducibility of every hypothesis in Theorem 3.1 and refuting the flawed claims of Version 1.
+Theorem 5.1 (Obstruction 1: Rare-Boundary Metastable Bimodal Blow-Up).
+11
+
+1. Two-scale bimodal block-spin witness: For any ε ∈ (0, 1), let µε be the four-state
+probability space on {0, 1} ∪ {2, 3} with typical coarse block Y = 0 ({0, 1}, weights (1 − ε)/2
+each, internal conductance (1 − ε)/4, giving exact conditional Poincaré constant ctyp = 1)
+and rare boundary block Y = 1 ({2, 3}, weights ε/2 each, bimodal barrier conductance δ > 0,
+cross-block conductance η > 0). The centered witness f = (0, 0, +1, −1) satisfies Eµε [f ] = 0,
+Varµε (f ) = ε, and E(f ) = 4δ + 2η. Hence for every arbitrarily small ε > 0 and every target
+M > 0, choosing 4δ + 2η < ε/M forces
+CP (µε ) ≥
+
+ε
+> M.
+4δ + 2η
+
+(Concrete witness: ε = 1/100, δ = η = 10−6 gives CP ≥ 5000/3.)
+2. Multiscale boundary-induced supercritical pushforward: Even when typical coarse
+blocks (probability 1 − ε) satisfy strict contraction θtyp < 1, any rare boundary amplification
+θrare > (1 − (1 − ε)θtyp )/ε yields θeff := (1 − ε)θtyp + εθrare > 1 and exponential blow(N )
+N −1
+up CP (c, θeff ) ≥ c θeff
+→ +∞. With ε = 1/100, θtyp = 1/2, θrare = 100, we obtain
+θeff = 299/200 > 1.
+Proof. Formalized in rare_boundary_bimodal_poincare_blowup, rare_boundary_theta_supercritical_
+blowup, and rare_boundary_theta_rational_witness, with exact 4 × 4 reversible generator detailed
+balance verified in Suite 5 of verify_zero_float.py (Figure 3(a)).
+Theorem 5.2 (Obstruction 2: Uniform Single-Scale Conditional Gaps Are Insufficient). Uniform
+single-scale conditional spectral gaps ck ≤ cmax < 1 across all scales and all coarse configurations
+do not imply a uniform global Poincaré constant without an explicit inter-scale pushforward bound
+θk < 1:
+1. On the b = 2, t = 4/5 hierarchical tree, every scale has uniform conditional Poincaré constant
+ck = 9/25 < 1 (conditional gap 25/9 > 2) and terminal constant 1, yet ∀M ∈ Q, ∃N, M <
+RN (2, 4/5) (exponential blow-up at rate (32/25)N ).
+2. On the b = 4, t = 1/2 critical hierarchical tree, every scale has uniform conditional Poincaré
+constant ck = 3/4 < 1 (conditional gap 4/3 > 1) and terminal constant 1, yet RN (4, 1/2) =
+1 + 34 N diverges linearly without bound.
+Proof. Formalized in uniform_single_scale_gap_insufficient_supercritical and uniform_single_scale_
+gap_insufficient_critical.
+Theorem 5.3 (Obstruction 3: Exact Refutation of Version 1 Theorem 3.1 Large-Field Patching).
+Let ε ∈ (0, 1), and consider the three-state reversible Markov chain on Ωsf = {0, 1} (weights
+(1 − ε)/2 each, arbitrary internal conductance Ksf > 0) and Ωlf = {2} (weight ε, total escape
+conductance η > 0 split symmetrically as η/2 to states 0 and 1). Then f = 1{2} has Eµ [f ] = ε,
+Varµ (f ) = ε(1 − ε), and E(f ) = η; moreover, f − ε1 is an exact eigenvector of the generator −L
+with eigenvalue
+η
+λgap =
+.
+ε(1 − ε)
+Hence for any arbitrarily small large-field tail ε > 0 and any ceiling γ > 0, choosing η < γε(1 − ε)
+yields λgap < γ independently of Ksf . In particular, at ε = 10−3 (µ(Ωsf ) = 999/1000) and η = 10−9 ,
+λgap = 1/999000 < 10−5 .
+Proof. Formalized in v1_thm31_large_field_patching_refuted and v1_thm31_concrete_rational_witness,
+with exact 3 × 3 eigenvector verification in Suite 5 of verify_zero_float.py (Figure 3(b)).
+Theorem 5.4 (Obstruction 4: Version 1 Eq. (18) Collapse vs. Uniform Triangular Survival, and
+Pointwise Variance Failure).
+12
+
+(a) Obstruction 1b: Rare-Boundary θeff > 1 (θtyp = 12 )
+θrare = 25 (crosses at ε ≈ 0.0204)
+
+2.25
+
+θrare = 50 (crosses at ε ≈ 0.0101)
+
+2.00
+
+Critical threshold θeff = 1
+
+θrare = 100 (ε = 0.01 ⇒ θeff = 299
+)
+200
+
+1.75
+1.50
+1.25
+1.00
+0.75
+0.50
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+(b) Obstruction 3: Refutation of v1 Theorem 3.1
+Exact 3-state spectral gap λgap = η/[ε(1 − ε)]
+
+Effective pushforward θeff = (1 − ε)θtyp + εθrare
+
+2.50
+
+3.0
+
+100
+
+10−2
+
+10−4
+
+10−6
+
+ε = 10−3 (μ(Ωsf) = 0.999)
+ε = 10−2 (μ(Ωsf) = 0.99)
+ε = 10−1 (μ(Ωsf) = 0.90)
+
+10−8
+
+v1 Thm. 3.1 claimed csf(1 − O(ε)) ≈ 1
+1
+Witness: λgap = 999000
+< 10−5
+
+10−10
+
+Rare boundary probability ε (\%)
+
+10−9
+
+10−8
+
+10−7
+
+10−6
+
+10−5
+
+10−4
+
+Large-field escape conductance η
+
+Figure 3: (a) Obstruction 1b (Theorem 5.1(2)): even with strong typical contraction θtyp = 1/2, an
+ε = 1% rare-boundary amplification θrare = 100 drives θeff = 299/200 > 1 and exponential Poincaré
+blow-up. (b) Obstruction 3 (Theorem 5.3): exact three-state spectral gap λgap = η/[ε(1 − ε)]
+collapses arbitrarily far below Version 1 Theorem 3.1’s claimed csf (1 − O(ε)) whenever escape
+conductance η ≪ ε.
+1. For the geometric commutator sequence wk = 32 · 2−(k+1) (k ≥ 0), the two-scale partial sum
+P1
+already exceeds unity:
+k=0 wk = 9/8 > 1, so Version 1 Eq. (18)’s denominator 1 − WN
+turns strictly negative for every N ≥ 2. By contrast, Theorem 3.5(3) (splitting at K0 = 2 with
+tail sum ≤ S = 3/8 < 1) certifies the uniform rational upper bound
+NY
+−1
+
+(1 + wk ) ≤
+
+k=0
+
+7 11
+1
+77
+·
+·
+=
+= 3.85
+4 8 1 − 3/8
+20
+
+(∀N ∈ N).
+
+2. On µ1/4 from Theorem 5.1(1) with coarse partition B0 = {0, 1}, B1 = {2, 3} and f =
+(0, 0, +1, −1), Varµ1/4 (f ) = 1/4 while Var(f | B1 ) = 1 = 4 Varµ1/4 (f ) > Varµ1/4 (f ), refuting
+any pointwise reading of Var(f | Gk ) ≤ Varµ (f ) in Version 1 Theorem 4.2.
+Proof. Formalized
+
+in
+
+v1_eq18_absorption_fails_where_triangular_survives
+
+and
+
+conditional_
+
+variance_pointwise_exceeds_global, bundled with Theorem 4.1(3) in master_multiscale_martingale_
+certification.
+
+6
+
+Scope, Epistemic Status, and Formalization Boundary Ledger
+
+Table 2 provides the complete 1:1 traceability map between every theorem in this manuscript,
+its machine-checked Lean 4.36.0 declaration, its exact zero-float SymPy verification suite, and
+its explicit epistemic scope relative to Version 1. Every Lean 4.36.0 module compiles with
+-DwarningAsError=true, zero sorry, zero admit, zero native_decide, and zero external mathematical hypotheses; lean/AuditAxioms.lean certifies that all 56 audited headline declarations depend exclusively on Lean’s standard kernel axioms [propext, Classical.choice, Quot.sound]
+(25 of the 56 declarations depend on no axioms at all).
+
+13
+
+Table 2: Complete Scope & Formalization Boundary Ledger mapping every claim in Version 2 to its Lean 4.36.0 theorem (56 audited declarations
+total), zero-float SymPy suite, and adjudication relative to Version 1.
+Manuscript
+
+Lean 4.36.0 Declarations (56 total)
+
+SymPy / Pytest Suite
+
+Epistemic Scope / v1
+Status
+
+Sec. 1.1 (v1
+4D YM)
+
+N/A (retracted scope)
+
+N/A
+
+Retracted: 0 continuum
+4D YM or Millennium
+claims
+
+Sec. 2 (Core)
+
+bernoulli_lower_bound,
+Suite 1–2, AST guard (0
+archimedean_pow_unbounded,
+float violations)
+sumRange_telescope,
+geom_sum_mul_identity,
+young_sq_ineq,
+cauchy_schwarz_weighted,
+prod_one_add_*,
+prod_tail_split_uniform_bound (9
+decls)
+
+Unconditional over any
+Archimedean OrdField
+
+Thms. 2.2
+& 2.3
+
+Suite 1 (8-state 3-scale
+var_eq_second_moment_sub_sq,
+concrete filtration)
+cov_sq_le_var_mul_var,
+CoarseMap.*,
+Coarsens.condExp_tower, mDiff_*,
+multiscale_variance_telescoping,
+fine_scale_tail_variance_eq (10
+decls)
+
+Unconditional
+first-principles proof on
+concrete FinProbSpace
+
+Prop. 2.4
+
+block_adjoint_geometric_budget
+(1 decl)
+
+Suite 1 (explicit 1 × 8,
+1 × 16 matrices: 8/7, 4/3)
+
+Upgrades v1 Lem. 2.3 &
+Rem. 2.8 to exact
+OrdField theorem
+
+Thms. 3.1–3.2
+& Prop. 3.3
+
+multiscale_poincare_propagation, Suite 2 (symbolic N = 1..8
+multiscale_poincare_const_
+closed forms)
+split_zero,
+homPoincareConst_succ,
+trichotomy_*, two_stage_uv_
+transient_ir_contraction (10
+decls)
+
+Exact conditional
+propagation & 3-regime
+trichotomy
+
+Thms. 3.4–3.5
+
+young_optimized_absorption,
+young_extends_domain_to_unit_
+interval,
+triangular_martingale_*,
+triangular_strictly_dominates_
+v1_absorption, triangular_
+uniform_factor_all_summable (6
+decls)
+
+Suite 2 (Young prefactors,
+strict Q
+(1 − W ) (1 + wk ) < 1,
+cap 77/20)
+
+Thm. 4.1
+(Model A)
+
+tree_magnetization_exact_
+telescoping, tree_rayleigh_
+saturates_multiscale_recursion,
+tree_pushforward_*, tree_three_
+regime_rational_witnesses (5
+decls)
+
+Suite 3 (brute-force 2b
+trees up to 256 states)
+
+Exact rational saturation
+across all 3 regimes
+(θ = bt2 )
+
+Thms. 4.2–4.3
+(Model B)
+
+z2_two_spin_exact_pushforward_
+and_gap,
+z2_bianchi_3plaquette_exact_ltv
+(2 decls)
+
+Suite 4 (symbolic 2-spin &
+3-plaquette Bianchi cell)
+
+Exact finite Z2 spin &
+gauge-cell benchmarks
+
+Thm. 4.4
+(Model C)
+
+gaussian_two_scale_commutator_
+bound, gaussian_v1_threshold_
+one_third_vs_triangular (2 decls)
+
+Suite 4 (exact 2 × 2
+precision-matrix inversion)
+
+Exposes v1 cutoff
+ρ2 = 1/3 vs. full-domain
+triangular
+
+N
+
+14
+
+Upgrades v1 Eq. (11)
+& (18): eliminates W < 1
+barrier
+
+Manuscript
+
+Lean 4.36.0 Declarations (56 total)
+
+SymPy / Pytest Suite
+
+Epistemic Scope / v1
+Status
+
+Thms. 5.1–5.2
+(Obs. 1–2)
+
+rare_boundary_bimodal_poincare_
+blowup, rare_boundary_theta_*,
+uniform_single_scale_gap_
+insufficient_* (5 decls)
+
+Suite 5 (4-state reversible
+L, θeff = 299/200)
+
+Sharp refutation of
+typical-block &
+single-scale-gap sufficiency
+
+Thm. 5.3
+(Obs. 3)
+
+v1_thm31_large_field_patching_
+refuted, v1_thm31_concrete_
+rational_witness (2 decls)
+
+Suite 5 (3-state L3 , exact
+λgap = 1/999000)
+
+Refutes v1 Thm. 3.1
+large-field patching claim
+
+Thm. 5.4
+(Obs. 4)
+
+v1_eq18_absorption_fails_where_ Suite 2 & Suite 5
+(W2 = 9/8 > 1, cap 77/20,
+triangular_survives,
+conditional_variance_pointwise_ 4× pointwise)
+exceeds_global,
+phase_transition_sharpness_at_
+theta_one, master_multiscale_
+martingale_certification (4
+decls)
+
+Refutes v1 Eq. (18) &
+Thm. 4.2 pointwise
+reading
+
+7
+
+Reproducibility and Verification Artifacts
+
+All Lean 4.36.0 source files, zero-float SymPy verification code, pytest tests, exact rational JSON outputs, figure-generation scripts, and continuous integration workflows are
+archived under the MIT license at the public repository https://github.com/lluiseriksson/
+multiscale-martingale-poincare-v2 (release tag v1.0.0) and mirrored in the canonical
+AIRR.SCIENCE bundle for ARR-2026-6RKVSY9K529RTVRV (v2):
+1. lake build compiles all six standalone zero-Mathlib Lean 4.36.0 libraries (OrderedFieldCore,
+MartingaleVarianceCore, MultiscalePoincareTrichotomy, HierarchicalGaugeBenchmarks,
+SharpMetastabilityObstructions, and AuditAxioms) under -DwarningAsError=true
+with 0 errors and 0 warnings.
+2. lake env lean lean/AuditAxioms.lean verifies all 56 headline declarations depend strictly
+on [propext, Classical.choice, Quot.sound].
+3. python3 src/verify_zero_float.py and pytest -v -W error tests/ enforce the AST
+zero-float guard (0 violations) and pass all 5 exact rational/SymPy suites (6/6 tests).
+4. python3 scripts/generate_figures.py deterministically regenerates Figures 1–3.
+
+References
+[1] Dominique Bakry, Ivan Gentil, and Michel Ledoux. Analysis and Geometry of Markov Diffusion
+Operators, volume 348 of Grundlehren der mathematischen Wissenschaften. Springer, 2014.
+[2] Tadeusz Balaban. Propagators and renormalization transformations for lattice gauge theories.
+I. Communications in Mathematical Physics, 95:17–40, 1984.
+[3] Tadeusz Balaban. Averaging operations for lattice gauge theories. Communications in
+Mathematical Physics, 98:17–51, 1985.
+[4] Tadeusz Balaban. Renormalization group approach to lattice gauge field theories. I. generation
+of effective actions in a small field approximation and a coupling constant renormalization in
+four dimensions. Communications in Mathematical Physics, 109:249–301, 1987.
+[5] Tadeusz Balaban. Renormalization group approach to lattice gauge field theories. II. cluster
+expansions. Communications in Mathematical Physics, 116:1–22, 1988.
+15
+
+[6] Tadeusz Balaban. Large field renormalization. I. the basic step of the R operation. Communications in Mathematical Physics, 122:175–202, 1989.
+[7] Tadeusz Balaban. Large field renormalization. II. localization, exponentiation, and bounds for
+the R operation. Communications in Mathematical Physics, 122:355–392, 1989.
+[8] Lluis Eriksson. Conditional ultraviolet stability in multiscale lattice gauge circuits: Exact
+Balaban–Doob martingale telescoping, coupled small-/large-field trapping regions, and sharp
+threshold counterexamples. AIRR.SCIENCE Record ARR-2026-6RC0ZG5NW08AZ9WD (v2),
+2026.
+[9] Lluis Eriksson. From uniform log-Sobolev inequalities to transfer-matrix mass gaps: Rothaus
+linearization, overlapping-window contraction, Perron–Frobenius Doob repair of lattice gauge
+slabs, and exact obstructions. AIRR.SCIENCE Record ARR-2026-2MF2AYPVBX9V5T7Y
+(v2), 2026.
+[10] Lluis Eriksson. Geodesic convexity, exact O’Neill–Bakry–émery orbit-space geometry, and
+structural limits of curvature methods for lattice Yang–Mills theory. AIRR.SCIENCE Record
+ARR-2026-4F24313TF996VSTG (v2), 2026.
+[11] Lluis Eriksson. Large-field suppression and conditioning obstructions in finite-volume Wilson
+lattice gauge theories. AIRR.SCIENCE Record ARR-2026-1KD8YWD6KE8SKTHQ (v2),
+2026.
+[12] Lluis Eriksson. Residual derivative bounds, triangular Volterra entropy telescoping, and sharp
+obstructions for finite-volume log-Sobolev inequalities. AIRR.SCIENCE Record ARR-20261M72VBGYEF9TX8KW (v2), 2026.
+[13] William Evans, Claire Kenyon, Yuval Peres, and Leonard J. Schulman. Broadcasting on trees
+and the Ising model. The Annals of Applied Probability, 10(2):410–433, 2000.
+[14] Alice Guionnet and Boguslaw Zegarliński. Lectures on logarithmic Sobolev inequalities. In
+Séminaire de Probabilités XXXVI, volume 1801 of Lecture Notes in Mathematics, pages 1–134.
+Springer, 2003.
+[15] Richard Holley and Daniel W. Stroock. Logarithmic Sobolev inequalities and stochastic Ising
+models. Journal of Statistical Physics, 46:1159–1194, 1987.
+[16] Harry Kesten and Bernt P. Stigum. Additional limit theorems for indecomposable multidimensional Galton–Watson processes. The Annals of Mathematical Statistics, 37(6):1463–1481,
+1966.
+[17] Fabio Martinelli and Enzo Olivieri. Approach to equilibrium of Glauber dynamics in the one
+phase region. I. the attractive case. Communications in Mathematical Physics, 161:447–486,
+1994.
+[18] Boguslaw Zegarliński. The strong decay to equilibrium for the stochastic dynamics of unbounded
+spin systems on a lattice. Communications in Mathematical Physics, 175:401–432, 1996.
+
+16
+
+

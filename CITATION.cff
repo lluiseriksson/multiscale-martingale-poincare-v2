@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Multiscale Martingale Variance Telescoping, Exact Three-Regime Poincare Propagation, Hierarchical Block-Spin Gauge Benchmarks, and Sharp Metastability Obstructions"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "2.0.0"
+date-released: "2026-12-11"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-6RKVSY9K529RTVRV/"
+repository-code: "https://github.com/lluiseriksson/multiscale-martingale-poincare-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-6RKVSY9K529RTVRV"
